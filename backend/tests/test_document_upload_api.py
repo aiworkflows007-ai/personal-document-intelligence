@@ -44,8 +44,13 @@ def client(upload_dir: Path) -> Generator[TestClient, None, None]:
 def test_root_and_health_endpoints(client: TestClient) -> None:
     root_response = client.get("/")
     assert root_response.status_code == 200
-    assert root_response.json()["status"] == "ok"
-    assert root_response.json()["docs"] == "/docs"
+    assert "text/html" in root_response.headers["content-type"]
+    assert "Personal Document Intelligence" in root_response.text
+
+    info_response = client.get("/api/v1/info")
+    assert info_response.status_code == 200
+    assert info_response.json()["status"] == "ok"
+    assert info_response.json()["docs"] == "/docs"
 
     health_response = client.get("/health")
     assert health_response.status_code == 200
