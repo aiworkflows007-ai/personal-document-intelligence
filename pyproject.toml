@@ -1,0 +1,20 @@
+[project]
+name = "personal-document-intelligence"
+version = "0.1.0"
+description = "Personal Document Intelligence (PDI) — local-first document ingestion, semantic retrieval, and Q&A system."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "pymupdf>=2.2",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]

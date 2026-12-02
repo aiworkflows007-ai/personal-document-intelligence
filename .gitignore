@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded documents and vector store data
+backend/data/uploads/
+backend/data/chroma_db/
+uploads/
+chroma_db/
+
+# Node.js / Frontend build artifacts
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+dist/
+
+# Logs and OS artifacts
+*.log
+.DS_Store
+Thumbs.db
